@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Mirante architecture
+- Keep the Stage 1 fixture and replaceable financeService in src/lib/financeService.ts; derive every financial number in code from this single sample to prevent contradictory totals.
+- Interpret queries deterministically with local keywords; Stage 1 must not call a remote model or financial API.
+- Store only demo conversations in browser localStorage, reading after hydration and handling storage failures; this is the explicitly requested local-only history.
+- Render structured answers in src/components/finance-answer.tsx; keep financial rules independently tested in src/test/finance.test.ts.
